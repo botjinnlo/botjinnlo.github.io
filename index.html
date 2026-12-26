@@ -1,125 +1,126 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bot_Jinnlo leaderboard</title>
-<meta name="claude:search" content="The public leaderboard for Bot_Jinnlo, the chat bot of a Twitch channel. Viewers switch between boards such as watch time, cookies, chatters, gambling, duels and emotes, search for their own name and see their rank. Dark page with italic capital headings, a ranked list with the top three highlighted, like a game high-score table.">
+<title>Bot_Jinnlo commands</title>
+<meta name="claude:search" content="A public command list for Bot_Jinnlo, the chat bot of a Twitch channel. Viewers search or browse every chat command with its aliases and what it does: cookies, gambling, ASCII art, raffles, duels, stats, song requests, sound effects and more. Dark page with italic capital headings, like a bot's help menu or a commands cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;1,300;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#120e0b;--band:#1c1612;--line:#3a2f27;--ink:#f3ece4;--mute:#b9aca0;--blue:#7f8cf0;--dough:#e2b47a}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Barlow Semi Condensed","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Bahnschrift","Barlow Semi Condensed",sans-serif;font-style:italic;font-weight:300;text-transform:uppercase;line-height:1.05;margin:0}
-h1{font-size:clamp(36px,7vw,64px)}
-.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}.in{max-width:900px;margin:0 auto}
-a{color:var(--blue)}
+h1{font-size:clamp(36px,7vw,64px)}h2{font-size:clamp(26px,4vw,36px);color:var(--dough)}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+a{color:var(--blue)}p{max-width:70ch}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 12px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+td.cmd{color:var(--blue);font-weight:500;white-space:nowrap}td.al{color:var(--mute);font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head>
+@media(max-width:600px){table{font-size:15px}td.cmd{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <style>
 .hero{background:var(--band);border-bottom:1px solid var(--line)}
-.hero .in{display:grid;gap:16px}
+.hero .in{display:grid;gap:18px}
 .hero p{color:var(--mute);margin:0}
-#desc{color:var(--ink)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--dough);border-color:var(--dough);color:#1a120c;font-weight:500}
-.tabs button:focus-visible,#q:focus-visible,#more:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#q{width:100%;max-width:420px;font:inherit;font-size:17px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#q{width:100%;max-width:560px;font:inherit;font-size:18px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#q:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);color:var(--blue)}
+#none{display:none;color:var(--mute)}
 </style>
 <header class="band hero"><div class="in">
-<h1>Bot_Jinnlo leaderboard</h1>
-<p id="upd">Loading the latest numbers…</p>
-<div class="tabs" role="tablist" aria-label="Boards">
-<button role="tab" id="t-watchtime" aria-selected="true">Watch time</button>
-<button role="tab" id="t-cookies" aria-selected="false">Cookies</button>
-<button role="tab" id="t-chatters" aria-selected="false">Chatters</button>
-<button role="tab" id="t-global" aria-selected="false">Global rank</button>
-<button role="tab" id="t-offline" aria-selected="false">Offline time</button>
-<button role="tab" id="t-fed" aria-selected="false">Fed Bot_Jinnlo</button>
-<button role="tab" id="t-net" aria-selected="false">Gambling net</button>
-<button role="tab" id="t-wagered" aria-selected="false">Big spenders</button>
-<button role="tab" id="t-duelwins" aria-selected="false">Duel wins</button>
-<button role="tab" id="t-duellosses" aria-selected="false">Duel losses</button>
-<button role="tab" id="t-chwelfs" aria-selected="false">Chwelfs</button>
-<button role="tab" id="t-emotes" aria-selected="false">Emotes</button>
-</div>
-<p id="desc"></p>
-<input id="q" type="search" placeholder="Find your name" aria-label="Find your name" autocomplete="off">
+<h1>Bot_Jinnlo commands</h1>
+<p>Everything you can type in Shade_Jinnlo’s chat. Most commands have extra spellings that work too, so use whichever you remember. Things in [brackets] are optional.</p>
+<input id="q" type="search" placeholder="Search commands, e.g. gamble, sfx, cookies" aria-label="Search commands" autocomplete="off">
+<nav class="scroll" aria-label="Sections"><a href="#cookies">Cookies</a><a href="#gambling">Cookies and gambling</a><a href="#art">ASCII art</a><a href="#games">Raffles, duels and games</a><a href="#stats">Stats and rankings</a><a href="#fun">Fun and chat</a><a href="#music">Music and OOSA</a><a href="#chwelver">Chwelvers and Discord</a><a href="#mods">For mods</a></nav>
+<p id="none">No command matches that. Try a shorter word.</p>
 </div></header>
 
-<style>
-ol{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
-.r{color:var(--mute);font-variant-numeric:tabular-nums}
-.n{overflow-wrap:anywhere;font-weight:500}
-.v{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
-li.top .r,li.top .n{color:var(--dough)}
-li.top{font-size:19px}
-.v.neg{color:#e08a7a}
-li.hit{background:#2a2119}
-#more{display:none;margin-top:18px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
-#empty{color:var(--mute)}
-</style>
-<main class="band"><div class="in">
-<p id="empty" hidden></p>
-<ol id="list"></ol>
-<button id="more">Show more</button>
-</div></main>
+<section class="band" id="cookies"><div class="in">
+<h2>Cookies</h2>
+<p>Cookies are the channel’s currency. You earn them automatically and spend them on art, games and sounds.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Way to earn</th><th>Cookies</th></tr></thead><tbody>
+<tr><td>Chatting while live (anyone who chatted in the last 15 minutes)</td><td>2,000 an hour · Tier 1 sub 3,000 · Tier 2 4,000 · Tier 3 5,000</td></tr>
+<tr><td>Lurking while live (subs, or anyone who has chatted before)</td><td>Half the chatting rate: 1,000 an hour · Tier 1 1,500 · Tier 2 2,000 · Tier 3 2,500</td></tr>
+<tr><td>Following</td><td>20,000, once per account</td></tr>
+<tr><td>First sub ever</td><td>50,000, once per account, any tier</td></tr>
+<tr><td>Sub or resub after that</td><td>10,000 (Tier 2 ×2, Tier 3 ×5, Prime counts as Tier 1)</td></tr>
+<tr><td>Cheering bits</td><td>20 per bit</td></tr>
+<tr><td>Tipping on the tip page (type your Twitch name in the name box)</td><td>20 per cent, the same as bits: $1 = 2,000, $5 = 10,000</td></tr>
+<tr><td>Gifting a single sub</td><td>5,000 to you and 5,000 to the person who got it (×2 / ×5 by tier)</td></tr>
+<tr><td>Gift bomb</td><td>10,000 per sub to you (×2 / ×5 by tier) and 2,000 to each person who got one</td></tr>
+</tbody></table></div>
+</div></section>
 
-<footer class="band"><div class="in"><p style="color:var(--mute);margin:0">Updates during streams. Want off the board? Type !lbhide in chat (!lbshow puts you back). <a href="../">All commands</a></p></div></footer>
+<section class="band" id="gambling"><div class="in">
+<h2>Cookies and gambling</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th>What it does</th></tr></thead><tbody><tr><td class="cmd">!cookies</td><td class="al">!cookie, !cooks, !cook, !points, !flex, !cookierank, !lunchmoney</td><td>Shows your cookie balance</td></tr><tr><td class="cmd">!give amount @name</td><td class="al">!givecookies, !givepoints</td><td>Gives cookies to someone. Amount and name work in either order</td></tr><tr><td class="cmd">!feed amount</td><td class="al"></td><td>Feeds Bot_Jinnlo. He eats them, so they’re gone for good. Once every 10 seconds per person</td></tr><tr><td class="cmd">!fed [@name / total]</td><td class="al"></td><td>How much you (or someone) have fed Bot_Jinnlo, or everything he’s eaten</td></tr><tr><td class="cmd">!gamble amount</td><td class="al">!bet, !wager, !gamba, !ante, !stake, !gample, !gable</td><td>Gambles cookies. Minimum 5,000; !gamble all works with any balance</td></tr><tr><td class="cmd">!allin</td><td class="al"></td><td>Gambles every cookie you have</td></tr><tr><td class="cmd">!slots amount</td><td class="al">!slot, !sm, !slotmachine</td><td>Plays the slot machine (5,000 to 1,000,000). !slots payout, !slots odds and !slots jackpot show the rules</td></tr><tr><td class="cmd">!jackpot</td><td class="al"></td><td>Shows the slots jackpot</td></tr><tr><td class="cmd">!luck</td><td class="al">!wagers</td><td>Your gambling record: bets, won, lost and net. Add a game’s name (gamble, slots, duels…) for one game, everything for all your games, @name for someone else, or all for chat-wide totals</td></tr><tr><td class="cmd">!cookie vip</td><td class="al">!cookievip, !cookievips, !vipcookie, !vipcookies, !cookiesvip</td><td>The top 10 Cookie VIPs and where you stand</td></tr><tr><td class="cmd">!broke</td><td class="al">!poor, !poorgang, !brokegang</td><td>For when the gamble didn’t go your way</td></tr><tr><td class="cmd">!crumbles</td><td class="al">!crumble</td><td>Crumbs</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" id="art"><div class="in">
+<h2>ASCII art</h2>
+<p>Each art costs 6,969 cookies. The price doubles each time art is posted within 10 minutes, up to 69,420. Paying the 69,420 cap starts a 10-minute cooldown. A streak of 10+ of an art’s emote posts it free, at most once every 30 minutes.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th></th></tr></thead><tbody><tr><td class="cmd">!rockw</td><td class="al"></td><td></td></tr><tr><td class="cmd">!crocw</td><td class="al"></td><td></td></tr><tr><td class="cmd">!hammer</td><td class="al">!banhammer, !ban, !banned</td><td></td></tr><tr><td class="cmd">!shadelove</td><td class="al">!shadeslove, !shadeloves, !love</td><td></td></tr><tr><td class="cmd">!shadelove2</td><td class="al">!shadeslove2, !love2</td><td></td></tr><tr><td class="cmd">!pog</td><td class="al">!pogu</td><td></td></tr><tr><td class="cmd">!monkahmm</td><td class="al"></td><td></td></tr><tr><td class="cmd">!shadehands</td><td class="al">!shadescurse, !shadehand</td><td></td></tr><tr><td class="cmd">!pepelaugh</td><td class="al">!ohnono</td><td></td></tr><tr><td class="cmd">!ez</td><td class="al"></td><td></td></tr><tr><td class="cmd">!shadehmm</td><td class="al"></td><td></td></tr><tr><td class="cmd">!shadeok</td><td class="al">!ok</td><td></td></tr><tr><td class="cmd">!shadepoint</td><td class="al">!point</td><td></td></tr><tr><td class="cmd">!bang</td><td class="al">!batman, !shadebang</td><td></td></tr><tr><td class="cmd">!bangbang</td><td class="al"></td><td></td></tr><tr><td class="cmd">!shaderage</td><td class="al">!rage</td><td></td></tr><tr><td class="cmd">!shadeshrug</td><td class="al">!shrug</td><td></td></tr><tr><td class="cmd">!shadehi</td><td class="al">!hi</td><td></td></tr><tr><td class="cmd">!shadesip</td><td class="al">!sip</td><td></td></tr><tr><td class="cmd">!shadepeace</td><td class="al">!peace</td><td></td></tr><tr><td class="cmd">!pepegacookie</td><td class="al">!pepecookie</td><td></td></tr><tr><td class="cmd">!cookieart</td><td class="al"></td><td></td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" id="games"><div class="in">
+<h2>Raffles, duels and games</h2>
+<p>Raffles run by themselves every 15–30 minutes while live and every 45–60 minutes offline, when enough people have chatted lately. If you win an All In raffle, you have to go all in.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th>What it does</th></tr></thead><tbody><tr><td class="cmd">!join</td><td class="al">!goin, !joib, !joim, !juan, !john</td><td>Enters the running raffle</td></tr><tr><td class="cmd">!getin</td><td class="al">!gitin</td><td>The Marbles call. Also enters a raffle if one is running</td></tr><tr><td class="cmd">!duel @name amount</td><td class="al"></td><td>Challenges someone to a cookie duel (minimum 10,000). Amount and name work in either order</td></tr><tr><td class="cmd">!accept</td><td class="al"></td><td>Accepts a duel</td></tr><tr><td class="cmd">!decline</td><td class="al">!deny, !cancelduel</td><td>Turns down or cancels a duel</td></tr><tr><td class="cmd">!duelwins</td><td class="al">!duels, !duelstats, !duelrecord, !duellosses</td><td>Shows a duel win/loss record</td></tr><tr><td class="cmd">!8ball question</td><td class="al">!eightball, !69ball, !420ball</td><td>Asks the magic 8 ball (10-second cooldown per person)</td></tr><tr><td class="cmd">!pyramid</td><td class="al">!peak</td><td>Explains emote pyramids and their payouts. Live pyramids pay in full; offline, your first of each type that day pays in full, then half each time (down to 10%)</td></tr><tr><td class="cmd">!emotestreak</td><td class="al">!streak, !currentstreak</td><td>The current emote streak and the longest ever. Offline, each person’s streak payouts halve each time that day (down to 10%)</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" id="stats"><div class="in">
+<h2>Stats and rankings</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th>What it does</th></tr></thead><tbody><tr><td class="cmd">!rank [@name] [board]</td><td class="al"></td><td>Looks up a rank on a leaderboard</td></tr><tr><td class="cmd">!rankinfo</td><td class="al">!pointsinfo</td><td>How Global Rank points are worked out</td></tr><tr><td class="cmd">!top [board]</td><td class="al">!leaderboard</td><td>Top 5 on a board: watchtime, offline, emotes, duelwins, duellosses, fed or global. One word works too: !topwatchtime, !topoffline, !topemotes, !topduelwins, !topduellosses, !topfed, !topglobal</td></tr><tr><td class="cmd">!topcookies</td><td class="al">!topcooks</td><td>Top 5 cookie holders</td></tr><tr><td class="cmd">!topchatters</td><td class="al">!topchats</td><td>Top 5 chatters</td></tr><tr><td class="cmd">!total [watchtime / offline / chats / cookies / emotes]</td><td class="al">!totals</td><td>Channel totals, or just one of them</td></tr><tr><td class="cmd">!profile</td><td class="al">!mystats</td><td>Your stats in one message</td></tr><tr><td class="cmd">!watchtime</td><td class="al"></td><td>Live watch time</td></tr><tr><td class="cmd">!offlinetime</td><td class="al">!offlinewatchtime</td><td>Offline watch time</td></tr><tr><td class="cmd">!messages</td><td class="al">!chats, !totalchats, !msgs</td><td>Message count</td></tr><tr><td class="cmd">!lastseen @name</td><td class="al">!whereis</td><td>When someone last chatted</td></tr><tr><td class="cmd">!emotecount</td><td class="al">!ecount, !emote, !emotes</td><td>How often an emote has been used</td></tr><tr><td class="cmd">!followage</td><td class="al"></td><td>How long you’ve followed</td></tr><tr><td class="cmd">!accountage</td><td class="al"></td><td>How old your account is</td></tr><tr><td class="cmd">!uptime</td><td class="al"></td><td>How long the stream has been live</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" id="fun"><div class="in">
+<h2>Fun and chat</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th>What it does</th></tr></thead><tbody><tr><td class="cmd">wego / we go</td><td class="al">any number of O’s</td><td>WEGOOOOOOOOOOOOO</td></tr><tr><td class="cmd">!lick [@name]</td><td class="al"></td><td>Licks someone, or a random chatter. !licked shows the total</td></tr><tr><td class="cmd">!fart [@name]</td><td class="al"></td><td>Farts on someone, or a random chatter. !farted shows the total</td></tr><tr><td class="cmd">!hugs @name</td><td class="al">!hug</td><td>Hugs someone</td></tr><tr><td class="cmd">!curse [@name]</td><td class="al">!cursed</td><td>Curses someone, or Shade if no name. !cursed shows how often Shade has been cursed</td></tr><tr><td class="cmd">!lurk / !unlurk</td><td class="al">!lurking / !back</td><td>Lurk mode on and off</td></tr><tr><td class="cmd">!timeout name</td><td class="al"></td><td>Times someone out for 5 minutes for 100,000 cookies. Mods are immune and nothing is charged if it fails. Someone who was timed out is safe for 15 minutes after, and each viewer can use it once every 10 minutes</td></tr><tr><td class="cmd">!goodbot / !badbot</td><td class="al">!thanksbot, !botthanks, !botgood / !botbad</td><td>How many nice and rude things Bot_Jinnlo has heard. Saying good bot, trash bot and the like in chat is what counts</td></tr><tr><td class="cmd">!dance</td><td class="al">!jig, !rave</td><td></td></tr><tr><td class="cmd">!died</td><td class="al">!dead, !deaths</td><td></td></tr><tr><td class="cmd">!vanish</td><td class="al">!hide</td><td></td></tr><tr><td class="cmd">!rigged</td><td class="al">!scammed</td><td></td></tr><tr><td class="cmd">!certified</td><td class="al">!distraction</td><td></td></tr><tr><td class="cmd">!feeto</td><td class="al">!frito</td><td></td></tr><tr><td class="cmd">!onemore</td><td class="al">!1more, !lastone</td><td></td></tr><tr><td class="cmd">!sfx name</td><td class="al">!sound, !soundeffect, !soundeffects</td><td>Plays a sound effect on stream. Most cost 420 cookies with no cooldown. hellothere, discord and flashbang cost 100,000 each, with a 30-minute cooldown per sound and once per person per stream. Whisper it to Bot_Jinnlo to stay anonymous</td></tr><tr><td class="cmd">!sfx</td><td class="al">!sfxlist, !sounds, !sfx list</td><td>Every sound and its price</td></tr><tr><td class="cmd">!flipcam</td><td class="al">!camflip, !flip, !flipcamera, !upsidedown, !flipit</td><td>Flips Shade’s face cam upside down and starts a cam war (6,969 cookies)</td></tr><tr><td class="cmd">!fixcam</td><td class="al">!camfix, !fix, !fixcamera, !unflip, !unflipcam, !rightsideup, !upright, !fixit</td><td>Turns the cam the right way up during a cam war</td></tr><tr><td class="cmd">!closing add message</td><td class="al">!closingmessage, !closingmsg, !outromsg, !outromessage, !endmsg</td><td>Watchtime Warriors (30+ days of live watch time) suggest a closing message for the end of stream, up to 100 characters, one waiting at a time. Shade approves it and Bot_Jinnlo tells you. Approved messages rotate with “— your name” under them</td></tr><tr><td class="cmd">!discord</td><td class="al">!dc, !cord, !discorf</td><td>Discord invite</td></tr><tr><td class="cmd">!links</td><td class="al">!sites</td><td>Every site you’re allowed to post links from</td></tr><tr><td class="cmd">!7tv</td><td class="al"></td><td>7TV emote info</td></tr></tbody></table></div>
+<p><b>Cam war:</b> the first !flipcam flips the cam and starts a war. The clocks start 15 seconds later, then run for 10 minutes. Every flip or fix raises the price by 6,969 for both sides. Your first redeem puts you on a side (flipper or fixer) until the war ends. Bot_Jinnlo times how long the cam spends upside down and upright. The side with more time wins: everyone on it gets their cookies back, plus 25,000 each if both sides paid in. The losing side’s cookies stay spent, and a tie refunds nobody. Then flips rest for 30 minutes.</p>
+</div></section>
+
+<section class="band" id="music"><div class="in">
+<h2>Music and OOSA</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th>What it does</th></tr></thead><tbody><tr><td class="cmd">!sr link</td><td class="al">!songrequest, !request, !songreq</td><td>Requests a YouTube song for 6,969 cookies (link required, up to 8 minutes; cookies come back if it fails). The Song Request channel point reward costs points instead. 12ers request free, by command or reward. Requests play in order, then the playlist carries on</td></tr><tr><td class="cmd">!song</td><td class="al">!nowplaying</td><td>What’s playing, with its YouTube link and who requested it</td></tr><tr><td class="cmd">!voteskip</td><td class="al">!vskip</td><td>Votes to skip the song. 3 votes skips it; Bot_Jinnlo speaks up at vote 2. Doesn’t work on OOSA</td></tr><tr><td class="cmd">!playlist</td><td class="al"></td><td>The playlist</td></tr><tr><td class="cmd">!oosa</td><td class="al">oosa</td><td>Chips in 6,969 cookies towards OOSA (see below)</td></tr></tbody></table></div>
+<p><b>OOSA:</b> type !oosa (or just oosa) to chip in 6,969 cookies, live only and once Shade has opened it for the stream. When 5 different people have chipped in, Bot_Jinnlo announces OOSA TIME and Memory by Haywyre plays: the current song fades down and pauses, Memory fades in with a light show on the cam, and the paused song fades back in afterwards, so no request is skipped. While it plays, !oosa is a flat 6,969 for 6 minutes of party mode, !song names Memory and !voteskip can’t touch it. Then OOSA rests for 3 hours. Memory can’t be requested with !sr.</p>
+</div></section>
+
+<section class="band" id="chwelver"><div class="in">
+<h2>Chwelvers and Discord</h2>
+<p>Collect 12 Chwelfs to become a Chwelver (a 12er). Check-ins open for the first hour of each stream, once per person per stream. Each costs 120,000 cookies, and they’re free once you have 12. 12ers also request songs for free.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th>What it does</th></tr></thead><tbody><tr><td class="cmd">!chwelve</td><td class="al">!12, !chwelf, !chwelfer, !chwelver</td><td>Checks in for a Chwelf</td></tr><tr><td class="cmd">!chwelver [@name]</td><td class="al"></td><td>Shows Chwelf progress</td></tr><tr><td class="cmd">!linkdiscord username</td><td class="al">!linkdc, !linkcord</td><td>Links your Discord so roles you earn are added there</td></tr><tr><td class="cmd">!millionaire</td><td class="al">!millionaires, !millionaireclub, !millionairesclub, !redeem millionaire, !buy millionaire</td><td>Buys the Millionaire’s Club Discord role for 1,000,000 cookies. Link Discord first. If you already bought it, it gives the role back free</td></tr></tbody></table></div>
+<p><b>Discord roles, given automatically once you’ve linked:</b> Chwelver (12 Chwelfs), Watchtime Warrior (30+ days of live watch time), Cookie Champ (anyone holding a cookie VIP) and Cookie Grand Champ (the #1 cookie holder).</p>
+</div></section>
+
+<section class="band" id="mods"><div class="in">
+<h2>For mods</h2>
+<p>Mods earn and pay cookies like everyone else, and can’t be timed out with !timeout. The music commands work for mods so a song can be paused or skipped while Shade is away; they do nothing while OOSA plays.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Also works</th><th>What it does</th></tr></thead><tbody><tr><td class="cmd">!pause</td><td class="al"></td><td>Pauses the music</td></tr><tr><td class="cmd">!play</td><td class="al">!resume, !unpause</td><td>Starts the music again</td></tr><tr><td class="cmd">!skip</td><td class="al">!songskip, !skipsong, !next</td><td>Skips the current song right away (VIPs can use it too)</td></tr><tr><td class="cmd">!prev</td><td class="al">!previous, !lastsong</td><td>Goes back to the previous song</td></tr><tr><td class="cmd">!chwelvers</td><td class="al"></td><td>Lists new Chwelvers waiting for their Discord role</td></tr><tr><td class="cmd">!chwelvers done @name</td><td class="al"></td><td>Marks a Chwelver’s role as handed out</td></tr><tr><td class="cmd">!rafflecancel</td><td class="al">!raffle reset, !raffle cancel</td><td>Cancels a raffle and clears a stuck one</td></tr><tr><td class="cmd">!tempemote</td><td class="al">!tempemotes</td><td>Temporary 7TV emotes</td></tr><tr><td class="cmd">!allowlink</td><td class="al">!whitelistlink</td><td>Lets a link through the link guard</td></tr><tr><td class="cmd">!parked</td><td class="al"></td><td>Stats repair tool</td></tr></tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="in"><p style="color:var(--mute);margin:0">Questions? Ask in chat — Bot_Jinnlo might even answer.</p></div></footer>
 
 <script>
 {
-const boards=['watchtime','cookies','chatters','global','offline','fed','net','wagered','duelwins','duellosses','chwelfs','emotes'];
-const desc={watchtime:'Time spent watching live.',cookies:'Cookies in the jar right now.',chatters:'Messages sent in chat.',global:'Global Rank points (!rankinfo explains them).',offline:'Time spent hanging out while the stream was offline.',fed:'Cookies fed to Bot_Jinnlo. He ate them all.',net:'Cookies won minus cookies lost across !gamble, !slots and duels.',wagered:'Total cookies bet across !gamble, !slots and duels.',duelwins:'Cookie duels won.',duellosses:'Cookie duels lost.',chwelfs:'Chwelf check-ins collected. 12 makes a Chwelver.',emotes:'The emotes chat uses most.'};
-const $=id=>document.getElementById(id);
-const list=$('list'),more=$('more'),q=$('q'),empty=$('empty'),upd=$('upd');
-let data=null,cur='watchtime',shown=25;
-try{const h=location.hash.slice(1);if(boards.includes(h))cur=h}catch(e){}
-
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=n=>Number(n).toLocaleString('en-US');
-function fmt(b,v){
-  if(b==='watchtime'||b==='offline'){const h=Math.floor(v/60),m=v%60;return h>=24?num(Math.floor(h/24))+'d '+(h%24)+'h':h+'h '+m+'m'}
-  if(b==='cookies'||b==='fed'||b==='wagered')return num(v)+' cookies';
-  if(b==='net')return (v>0?'+':v<0?'−':'')+num(Math.abs(v))+' cookies';
-  if(b==='chatters')return num(v)+' messages';
-  if(b==='global')return num(v)+' pts';
-  if(b==='duelwins')return num(v)+(v==1?' win':' wins');
-  if(b==='duellosses')return num(v)+(v==1?' loss':' losses');
-  if(b==='chwelfs')return num(v)+(v==1?' Chwelf':' Chwelfs');
-  return num(v)+' uses';
-}
-function ago(iso){
-  const d=new Date(iso);if(isNaN(d))return '';
-  const m=Math.round((Date.now()-d)/60000);
-  if(m<2)return 'just now';if(m<60)return m+' minutes ago';
-  const h=Math.round(m/60);if(h<48)return h+' hour'+(h==1?'':'s')+' ago';
-  return d.toLocaleDateString(undefined,{month:'long',day:'numeric'});
-}
-function render(){
-  for(const b of boards)$('t-'+b).setAttribute('aria-selected',b===cur);
-  $('desc').textContent=desc[cur]||'';
-  q.placeholder=cur==='emotes'?'Find an emote':'Find your name';
-  const rows=(data&&data.boards&&data.boards[cur])||[];
-  const s=q.value.trim().toLowerCase();
-  let items=rows.map((r,i)=>({rank:i+1,name:r[0],v:r[1]}));
-  if(s)items=items.filter(x=>String(x.name).toLowerCase().includes(s));
-  const view=s?items:items.slice(0,shown);
-  list.innerHTML=view.map(x=>`<li class="${x.rank<=3?'top':''}${s?' hit':''}"><span class="r">#${x.rank}</span><span class="n">${esc(x.name)}</span><span class="v${x.v<0?' neg':''}">${esc(fmt(cur,x.v))}</span></li>`).join('');
-  empty.hidden=view.length>0;
-  empty.textContent=!data?'The leaderboard hasn’t been posted yet. It fills in during the next stream.':s?'Nobody by that name on this board.':'No one on this board yet.';
-  more.style.display=!s&&items.length>shown?'inline-block':'none';
-  more.textContent='Show more ('+num(Math.max(0,items.length-shown))+' left)';
-}
-for(const b of boards)$('t-'+b).addEventListener('click',()=>{cur=b;shown=25;try{history.replaceState(null,'','#'+b)}catch(e){}render()});
-q.addEventListener('input',render);
-more.addEventListener('click',()=>{shown+=100;render()});
-render();
-fetch('data.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
-  data=d;upd.textContent=d&&d.updated?'Updated '+ago(d.updated)+'.':'No numbers yet, the board fills in during the next stream.';render();
-}).catch(()=>{upd.textContent='Couldn’t load the numbers right now. Try again in a minute.';});
+const q=document.getElementById('q'),none=document.getElementById('none');
+const secs=[...document.querySelectorAll('section')];
+q.addEventListener('input',()=>{
+  const s=q.value.trim().toLowerCase();let any=false;
+  for(const sec of secs){
+    let hits=0;
+    for(const tr of sec.querySelectorAll('tbody tr')){const ok=!s||tr.textContent.toLowerCase().includes(s);tr.hidden=!ok;if(ok)hits++;}
+    const show=!s||hits>0;sec.hidden=!show;if(show&&s)any=true;
+    for(const p of sec.querySelectorAll('.in > p'))p.hidden=!!s;
+  }
+  none.style.display=s&&!any?'block':'none';
+});
 }
 </script>
 </body></html>
