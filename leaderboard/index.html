@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot_Jinnlo leaderboard</title>
+<meta name="claude:search" content="The public leaderboard for Bot_Jinnlo, the chat bot of a Twitch channel. Viewers switch between boards such as watch time, cookies, chatters, gambling, duels and emotes, search for their own name and see their rank. Dark page with italic capital headings, a ranked list with the top three highlighted, like a game high-score table.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120e0b;--band:#1c1612;--line:#3a2f27;--ink:#f3ece4;--mute:#b9aca0;--blue:#7f8cf0;--dough:#e2b47a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Barlow Semi Condensed","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bahnschrift","Barlow Semi Condensed",sans-serif;font-style:italic;font-weight:300;text-transform:uppercase;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,7vw,64px)}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}.in{max-width:900px;margin:0 auto}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<style>
+.hero{background:var(--band);border-bottom:1px solid var(--line)}
+.hero .in{display:grid;gap:16px}
+.hero p{color:var(--mute);margin:0}
+#desc{color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--dough);border-color:var(--dough);color:#1a120c;font-weight:500}
+.tabs button:focus-visible,#q:focus-visible,#more:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#q{width:100%;max-width:420px;font:inherit;font-size:17px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+</style>
+<header class="band hero"><div class="in">
+<h1>Bot_Jinnlo leaderboard</h1>
+<p id="upd">Loading the latest numbers…</p>
+<div class="tabs" role="tablist" aria-label="Boards">
+<button role="tab" id="t-watchtime" aria-selected="true">Watch time</button>
+<button role="tab" id="t-cookies" aria-selected="false">Cookies</button>
+<button role="tab" id="t-chatters" aria-selected="false">Chatters</button>
+<button role="tab" id="t-global" aria-selected="false">Global rank</button>
+<button role="tab" id="t-offline" aria-selected="false">Offline time</button>
+<button role="tab" id="t-fed" aria-selected="false">Fed Bot_Jinnlo</button>
+<button role="tab" id="t-net" aria-selected="false">Gambling net</button>
+<button role="tab" id="t-wagered" aria-selected="false">Big spenders</button>
+<button role="tab" id="t-duelwins" aria-selected="false">Duel wins</button>
+<button role="tab" id="t-duellosses" aria-selected="false">Duel losses</button>
+<button role="tab" id="t-chwelfs" aria-selected="false">Chwelfs</button>
+<button role="tab" id="t-emotes" aria-selected="false">Emotes</button>
+</div>
+<p id="desc"></p>
+<input id="q" type="search" placeholder="Find your name" aria-label="Find your name" autocomplete="off">
+</div></header>
+
+<style>
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.r{color:var(--mute);font-variant-numeric:tabular-nums}
+.n{overflow-wrap:anywhere;font-weight:500}
+.v{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+li.top .r,li.top .n{color:var(--dough)}
+li.top{font-size:19px}
+.v.neg{color:#e08a7a}
+li.hit{background:#2a2119}
+#more{display:none;margin-top:18px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+#empty{color:var(--mute)}
+</style>
+<main class="band"><div class="in">
+<p id="empty" hidden></p>
+<ol id="list"></ol>
+<button id="more">Show more</button>
+</div></main>
+
+<footer class="band"><div class="in"><p style="color:var(--mute);margin:0">Updates during streams. Want off the board? Type !lbhide in chat (!lbshow puts you back). <a href="../">All commands</a></p></div></footer>
+
+<script>
+{
+const boards=['watchtime','cookies','chatters','global','offline','fed','net','wagered','duelwins','duellosses','chwelfs','emotes'];
+const desc={watchtime:'Time spent watching live.',cookies:'Cookies in the jar right now.',chatters:'Messages sent in chat.',global:'Global Rank points (!rankinfo explains them).',offline:'Time spent hanging out while the stream was offline.',fed:'Cookies fed to Bot_Jinnlo. He ate them all.',net:'Cookies won minus cookies lost across !gamble, !slots and duels.',wagered:'Total cookies bet across !gamble, !slots and duels.',duelwins:'Cookie duels won.',duellosses:'Cookie duels lost.',chwelfs:'Chwelf check-ins collected. 12 makes a Chwelver.',emotes:'The emotes chat uses most.'};
+const $=id=>document.getElementById(id);
+const list=$('list'),more=$('more'),q=$('q'),empty=$('empty'),upd=$('upd');
+let data=null,cur='watchtime',shown=25;
+try{const h=location.hash.slice(1);if(boards.includes(h))cur=h}catch(e){}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number(n).toLocaleString('en-US');
+function fmt(b,v){
+  if(b==='watchtime'||b==='offline'){const h=Math.floor(v/60),m=v%60;return h>=24?num(Math.floor(h/24))+'d '+(h%24)+'h':h+'h '+m+'m'}
+  if(b==='cookies'||b==='fed'||b==='wagered')return num(v)+' cookies';
+  if(b==='net')return (v>0?'+':v<0?'−':'')+num(Math.abs(v))+' cookies';
+  if(b==='chatters')return num(v)+' messages';
+  if(b==='global')return num(v)+' pts';
+  if(b==='duelwins')return num(v)+(v==1?' win':' wins');
+  if(b==='duellosses')return num(v)+(v==1?' loss':' losses');
+  if(b==='chwelfs')return num(v)+(v==1?' Chwelf':' Chwelfs');
+  return num(v)+' uses';
+}
+function ago(iso){
+  const d=new Date(iso);if(isNaN(d))return '';
+  const m=Math.round((Date.now()-d)/60000);
+  if(m<2)return 'just now';if(m<60)return m+' minutes ago';
+  const h=Math.round(m/60);if(h<48)return h+' hour'+(h==1?'':'s')+' ago';
+  return d.toLocaleDateString(undefined,{month:'long',day:'numeric'});
+}
+function render(){
+  for(const b of boards)$('t-'+b).setAttribute('aria-selected',b===cur);
+  $('desc').textContent=desc[cur]||'';
+  q.placeholder=cur==='emotes'?'Find an emote':'Find your name';
+  const rows=(data&&data.boards&&data.boards[cur])||[];
+  const s=q.value.trim().toLowerCase();
+  let items=rows.map((r,i)=>({rank:i+1,name:r[0],v:r[1]}));
+  if(s)items=items.filter(x=>String(x.name).toLowerCase().includes(s));
+  const view=s?items:items.slice(0,shown);
+  list.innerHTML=view.map(x=>`<li class="${x.rank<=3?'top':''}${s?' hit':''}"><span class="r">#${x.rank}</span><span class="n">${esc(x.name)}</span><span class="v${x.v<0?' neg':''}">${esc(fmt(cur,x.v))}</span></li>`).join('');
+  empty.hidden=view.length>0;
+  empty.textContent=!data?'The leaderboard hasn’t been posted yet. It fills in during the next stream.':s?'Nobody by that name on this board.':'No one on this board yet.';
+  more.style.display=!s&&items.length>shown?'inline-block':'none';
+  more.textContent='Show more ('+num(Math.max(0,items.length-shown))+' left)';
+}
+for(const b of boards)$('t-'+b).addEventListener('click',()=>{cur=b;shown=25;try{history.replaceState(null,'','#'+b)}catch(e){}render()});
+q.addEventListener('input',render);
+more.addEventListener('click',()=>{shown+=100;render()});
+render();
+fetch('data.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+  data=d;upd.textContent=d&&d.updated?'Updated '+ago(d.updated)+'.':'No numbers yet, the board fills in during the next stream.';render();
+}).catch(()=>{upd.textContent='Couldn’t load the numbers right now. Try again in a minute.';});
+}
+</script>
+</body></html>
