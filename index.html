@@ -33,11 +33,14 @@ nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;display:flex;align-items:center}
 nav a:hover,nav a:focus-visible{border-color:var(--blue);color:var(--blue)}
 #none{display:none;color:var(--mute)}
+.lb{justify-self:start;text-decoration:none;background:var(--dough);color:#1a120c;font-weight:500;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
+.lb:hover,.lb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 <header class="band hero"><div class="in">
-<h1>Bot_Jinnlo commands</h1>
+<h1>Bot_Jinnlo: Commands</h1>
 <p>Everything you can type in Shade_Jinnlo’s chat. Most commands have extra spellings that work too, so use whichever you remember. Things in [brackets] are optional.</p>
 <input id="q" type="search" placeholder="Search commands, e.g. gamble, sfx, cookies" aria-label="Search commands" autocomplete="off">
+<a class="lb" href="leaderboard/">See the leaderboards</a>
 <nav class="scroll" aria-label="Sections"><a href="#cookies">Cookies</a><a href="#gambling">Cookies and gambling</a><a href="#art">ASCII art</a><a href="#games">Raffles, duels and games</a><a href="#stats">Stats and rankings</a><a href="#fun">Fun and chat</a><a href="#music">Music and OOSA</a><a href="#chwelver">Chwelvers and Discord</a><a href="#mods">For mods</a></nav>
 <p id="none">No command matches that. Try a shorter word.</p>
 </div></header>
