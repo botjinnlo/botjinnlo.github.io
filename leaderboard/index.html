@@ -35,15 +35,15 @@ a{color:var(--blue)}
 <div class="tabs" role="tablist" aria-label="Boards">
 <button role="tab" id="t-watchtime" aria-selected="true">Watch time</button>
 <button role="tab" id="t-cookies" aria-selected="false">Cookies</button>
+<button role="tab" id="t-lifetime" aria-selected="false">Lifetime Jars</button>
 <button role="tab" id="t-chatters" aria-selected="false">Chatters</button>
 <button role="tab" id="t-global" aria-selected="false">Global rank</button>
 <button role="tab" id="t-offline" aria-selected="false">Offline time</button>
 <button role="tab" id="t-fed" aria-selected="false">Fed Bot_Jinnlo</button>
-<button role="tab" id="t-net" aria-selected="false">Gambling net</button>
 <button role="tab" id="t-wagered" aria-selected="false">Big spenders</button>
 <button role="tab" id="t-duelwins" aria-selected="false">Duel wins</button>
 <button role="tab" id="t-duellosses" aria-selected="false">Duel losses</button>
-<button role="tab" id="t-chwelfs" aria-selected="false">Chwelfs</button>
+<button role="tab" id="t-chwelfs" aria-selected="false">Top Chwelvers</button>
 <button role="tab" id="t-emotes" aria-selected="false">Emotes</button>
 </div>
 <p id="desc"></p>
@@ -73,8 +73,8 @@ li.hit{background:#2a2119}
 
 <script>
 {
-const boards=['watchtime','cookies','chatters','global','offline','fed','net','wagered','duelwins','duellosses','chwelfs','emotes'];
-const desc={watchtime:'Time spent watching live.',cookies:'Cookies in the jar right now.',chatters:'Messages sent in chat.',global:'Global Rank points (!rankinfo explains them).',offline:'Time spent hanging out while the stream was offline.',fed:'Cookies fed to Bot_Jinnlo. He ate them all.',net:'Cookies won minus cookies lost across !gamble, !slots and duels.',wagered:'Total cookies bet across !gamble, !slots and duels.',duelwins:'Cookie duels won.',duellosses:'Cookie duels lost.',chwelfs:'Chwelf check-ins collected. 12 makes a Chwelver.',emotes:'The emotes chat uses most.'};
+const boards=['watchtime','cookies','lifetime','chatters','global','offline','fed','wagered','duelwins','duellosses','chwelfs','emotes'];
+const desc={watchtime:'Time spent watching live.',cookies:'Cookies in the jar right now.',lifetime:'Cookies saved up from every past season.',chatters:'Messages sent in chat.',global:'Global Rank points (!rankinfo explains them).',offline:'Time spent hanging out while the stream was offline.',fed:'Cookies fed to Bot_Jinnlo. He ate them all.',wagered:'Total cookies bet across !gamble, !slots and duels.',duelwins:'Cookie duels won.',duellosses:'Cookie duels lost.',chwelfs:'Chwelf check-ins collected. 12 makes a Chwelver.',emotes:'The emotes chat uses most.'};
 const $=id=>document.getElementById(id);
 const list=$('list'),more=$('more'),q=$('q'),empty=$('empty'),upd=$('upd');
 let data=null,cur='watchtime',shown=25;
@@ -84,8 +84,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const num=n=>Number(n).toLocaleString('en-US');
 function fmt(b,v){
   if(b==='watchtime'||b==='offline'){const h=Math.floor(v/60),m=v%60;return h>=24?num(Math.floor(h/24))+'d '+(h%24)+'h':h+'h '+m+'m'}
-  if(b==='cookies'||b==='fed'||b==='wagered')return num(v)+' cookies';
-  if(b==='net')return (v>0?'+':v<0?'−':'')+num(Math.abs(v))+' cookies';
+  if(b==='cookies'||b==='lifetime'||b==='fed'||b==='wagered')return num(v)+' cookies';
   if(b==='chatters')return num(v)+' messages';
   if(b==='global')return num(v)+' pts';
   if(b==='duelwins')return num(v)+(v==1?' win':' wins');
